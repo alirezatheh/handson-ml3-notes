@@ -1,0 +1,110 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "handson-ml3-notes"
+version = "2.0.0"
+description = "Comprehensive chapter-by-chapter study notes, runnable notebooks, and validation tooling for Hands-On Machine Learning (3rd Edition)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+    { name = "Alireza Hosseini", email = "alirezatheh@gmail.com" },
+]
+keywords = [
+    "machine-learning",
+    "deep-learning",
+    "scikit-learn",
+    "keras",
+    "tensorflow",
+    "jupyter-notebooks",
+    "study-notes",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    "typer>=0.12,<1",
+]
+
+[project.optional-dependencies]
+notebooks = [
+    "graphviz",
+    "gymnasium[classic_control,box2d,atari]",
+    "ipykernel",
+    "joblib",
+    "keras-tuner",
+    "matplotlib",
+    "nltk",
+    "numpy",
+    "pandas",
+    "pillow",
+    "requests",
+    "scikit-learn",
+    "scipy",
+    "tensorboard",
+    "tensorflow",
+    "tensorflow-datasets",
+    "tensorflow-hub",
+    "transformers",
+    "urlextract",
+]
+dev = [
+    "build==1.6.1",
+    "mypy==2.4.1",
+    "pre-commit==4.7.0",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "radon==6.0.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/alirezatheh/handson-ml3-notes"
+Documentation = "https://github.com/alirezatheh/handson-ml3-notes#readme"
+Repository = "https://github.com/alirezatheh/handson-ml3-notes"
+Issues = "https://github.com/alirezatheh/handson-ml3-notes/issues"
+
+[project.scripts]
+homl-tools = "handson_ml3_notes.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/handson_ml3_notes"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --import-mode=importlib"
+
+[tool.coverage.run]
+branch = true
+source = ["src/handson_ml3_notes"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = [
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+    "^\\s*\\.\\.\\.\\s*$",
+    "if TYPE_CHECKING:",
+    "@overload",
+]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+files = ["src/handson_ml3_notes", "utils"]
