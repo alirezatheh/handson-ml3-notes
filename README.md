@@ -13,7 +13,6 @@
   <img src="https://img.shields.io/badge/notebooks-20_chapters-f59e0b" alt="20 notebooks" />
   <img src="https://img.shields.io/badge/cells-1%2C497_notes_%2B_1%2C867_code-a78bfa" alt="3,364 cells" />
   <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-3776ab?logo=python&logoColor=white" alt="Python 3.11-3.14" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" /></a>
 </p>
 
 Complete annotated Jupyter notebooks covering the Preface and all 19 chapters of Aurélien Géron's [*Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow* (3rd Edition)](https://homl.info/er3) — combining distilled intuition, equations, 109 local diagrams, and executed end-to-end Scikit-Learn, Keras, and TensorFlow code cells, backed by automated notebook integrity checks.
